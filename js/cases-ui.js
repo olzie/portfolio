@@ -6,6 +6,9 @@
    Plain JS + CSS transitions. Text comes from cases.js in the current language. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
+  // logo paths in cases.js are relative to the site root; make them absolute so they also load on /ua/
+  (window.CASES || []).forEach(c => { if (c.logo) c.logo = siteUrl(c.logo); });
+  ((window.CASES_TENDERS || {}).items || []).forEach(x => { if (x.logo) x.logo = siteUrl(x.logo); });
   const list = $("#clist"), glow = $("#cglow"), view = $("#cview"), track = $("#alsoTrack");
   /* the glow stays over the list: it fades out above the running line, whose edge fades are
      drawn in the background colour and would show as dark boxes over a coloured glow */
@@ -326,7 +329,7 @@
   function story(c, shots) {
     clearTimeout(stT);
     const slides = [`<div class="st__slide st__slide--logo">${tile(c)}</div>`].concat(shots.map((x, k) =>
-      `<div class="st__slide" style="--bg:url('${new URL(`assets/cases/shots/${x[0]}`, document.baseURI).href}')"><img src="assets/cases/shots/${x[0]}" width="${x[1]}" height="${x[2]}" alt="${c.name}, ${t("cases.example")} ${k + 1}" decoding="async"></div>`));
+      `<div class="st__slide" style="--bg:url('${siteUrl(`assets/cases/shots/${x[0]}`)}')"><img src="${siteUrl(`assets/cases/shots/${x[0]}`)}" width="${x[1]}" height="${x[2]}" alt="${c.name}, ${t("cases.example")} ${k + 1}" decoding="async"></div>`));
     vMedia.innerHTML = `<div class="st" style="--c:${c.color}">
       <div class="st__bars">${slides.map(() => "<i></i>").join("")}</div>
       <div class="st__head"><span class="st__ava">${logo(c)}</span><b>${c.name}</b></div>

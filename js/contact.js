@@ -182,7 +182,7 @@
     const setCv = lang => {
       cvLang = lang;
       lbs.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cvlang === lang)));
-      dl.href = "assets/cv/" + PDF[lang] + "?v=" + CV_V; dl.download = PDF[lang];
+      dl.href = siteUrl("assets/cv/") + PDF[lang] + "?v=" + CV_V; dl.download = PDF[lang];
       pages.forEach(im => {
         const url = im.dataset[lang === "ua" ? "srcUa" : "srcEn"];
         if (im.getAttribute("src") === url) return;
@@ -340,8 +340,8 @@
   const RANGES = { latin: "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215", cyrillic: "U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116" };
   const loadAssets = () => assetsP || (assetsP = Promise.all([
     ...[["latin", 800], ["cyrillic", 800], ["latin", 400], ["cyrillic", 400]].map(([sub, w]) =>
-      toData(`assets/fonts/unbounded-${sub}-${w}-normal.woff2`).then(d => `@font-face{font-family:"Unbounded";font-weight:${w};src:url(${d}) format("woff2");unicode-range:${RANGES[sub]}}`)),
-    toData("assets/dollars.svg")
+      toData(siteUrl(`assets/fonts/unbounded-${sub}-${w}-normal.woff2`)).then(d => `@font-face{font-family:"Unbounded";font-weight:${w};src:url(${d}) format("woff2");unicode-range:${RANGES[sub]}}`)),
+    toData(siteUrl("assets/dollars.svg"))
   ]).then(a => { wallData = a.pop(); fontCSS = a.join(""); }));
   const defaults = {};
   /* defaults are measured inside a shadow root: the site's own rules (like *{box-sizing:border-box}) don't reach in there,

@@ -1,3 +1,8 @@
+/* Site root, worked out from this script's own address, so assets load from the same place on
+   itsolga.com/ and itsolga.com/ua/ (and in a copy of the site served from a sub-folder). */
+window.ROOT = (() => { try { return new URL("..", document.currentScript.src).href; } catch (e) { return "/"; } })();
+window.siteUrl = p => (/^(https?:|data:|blob:|\/)/.test(p) ? p : window.ROOT + p);
+
 /* Simple dictionary-based language switch.
    Every element with data-i18n="key" gets its innerHTML from the active language.
    Add a language: copy the "en" object, translate, add a button in the header. */
@@ -156,7 +161,8 @@ window.setLang = function (lang) {
 };
 
 (function initLang() {
-  let lang = new URLSearchParams(location.search).get("lang");
+  // the page says its language (itsolga.com/ua/ is the Ukrainian page); otherwise ?lang=, the last choice, the browser
+  let lang = document.documentElement.dataset.page || new URLSearchParams(location.search).get("lang");
   if (!lang) { try { lang = localStorage.getItem("akimova-lang"); } catch (e) {} }
   if (!lang) lang = (navigator.language || "").toLowerCase().startsWith("uk") ? "uk" : "en";
   if (!window.I18N[lang]) lang = "en";

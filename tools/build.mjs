@@ -1,0 +1,151 @@
+// Writes the readable text into the HTML and makes the Ukrainian page. Run after changing texts: node tools/build.mjs
+//   index.html      case list, tenders and skills written in (English); canonical, hreflang, JSON-LD
+//   ua/index.html   the same page in Ukrainian at itsolga.com/ua/ (texts from js/i18n.js)
+//   sitemap.xml, robots.txt, llms.txt
+// index.html is both the source and the result: only the parts between <!--bake:…--> markers and the <!--seo-->
+// block are rewritten, so running it twice changes nothing.
+import fs from "node:fs";
+import vm from "node:vm";
+import path from "node:path";
+
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const rd = f => fs.readFileSync(path.join(root, f), "utf8");
+const wr = (f, s) => { fs.mkdirSync(path.dirname(path.join(root, f)), { recursive: true }); fs.writeFileSync(path.join(root, f), s); };
+const SITE = "https://itsolga.com/";
+
+// load the site's data files the way the browser would, with just enough of a browser around them
+const doc = { currentScript: null, documentElement: { dataset: {}, lang: "" }, querySelectorAll: () => [], querySelector: () => null, getElementById: () => null };
+const ctx = vm.createContext({ document: doc, localStorage: { getItem: () => null, setItem() {} }, navigator: { language: "en" }, location: { search: "" }, URL, URLSearchParams, Event: class { constructor(t) { this.type = t; } }, dispatchEvent() {}, addEventListener() {} });
+ctx.window = ctx;
+for (const f of ["js/i18n.js", "js/cases.js", "js/bake.js"]) vm.runInContext(rd(f), ctx, { filename: f });
+const { I18N, BAKE } = ctx;
+const data = { cases: ctx.CASES, tenders: ctx.CASES_TENDERS, small: ctx.CASES_SMALL_ORDER };
+// skills live inside js/skills.js: take the SK object literal out of it
+const sks = rd("js/skills.js"), a = sks.indexOf("const SK = {") + "const SK = ".length;
+let depth = 0, b = a;
+for (; b < sks.length; b++) { if (sks[b] === "{") depth++; else if (sks[b] === "}" && --depth === 0) break; }
+const SK = vm.runInNewContext("(" + sks.slice(a, b + 1) + ")");
+
+const META = {
+  en: { url: SITE, locale: "en_US",
+        title: "Olga Akimova — Senior SMM Specialist",
+        desc: "Olga Akimova — Senior SMM Specialist with 6+ years across the U.S., Europe, LATAM, Asia, Africa and the UAE, including 2+ years in iGaming. Social strategy, content, community, growth and AI content.",
+        og: "Senior SMM Specialist. 6+ years, 2+ in iGaming. Launches from zero, organic growth, AI content." },
+  uk: { url: SITE + "ua/", locale: "uk_UA",
+        title: "Ольга Акімова — Senior SMM Specialist",
+        desc: "Ольга Акімова — Senior SMM Specialist, 6+ років у соцмережах для США, Європи, LATAM, Азії, Африки та ОАЕ, з них 2+ роки в iGaming. SMM-стратегія, контент, ком'юніті, ріст і AI-контент.",
+        og: "Senior SMM Specialist. 6+ років, 2+ в iGaming. Запуски з нуля, органічний ріст, AI-контент." }
+};
+const ldjson = lang => JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url: META[lang].url, inLanguage: lang === "uk" ? "uk" : "en", name: META[lang].title, description: META[lang].desc,
+  mainEntity: {
+    "@type": "Person", "@id": SITE + "#olga",
+    name: lang === "uk" ? "Ольга Акімова" : "Olga Akimova", alternateName: ["Olha Akimova", "Olga Akimova", "Ольга Акімова"],
+    jobTitle: "Senior SMM Specialist", url: SITE, image: SITE + "assets/og.jpg", email: "mailto:hello@itsolga.com",
+    sameAs: ["https://www.linkedin.com/in/olha-akimova", "https://t.me/itsolz"],
+    knowsAbout: SK.en.map(s => s[0]).concat(["Social media marketing", "iGaming marketing", "Community management", "AI content production"]),
+    knowsLanguage: ["en", "uk"]
+  }
+});
+const seo = lang => `<!--seo-->
+  <link rel="canonical" href="${META[lang].url}">
+  <link rel="alternate" hreflang="en" href="${SITE}">
+  <link rel="alternate" hreflang="uk" href="${SITE}ua/">
+  <link rel="alternate" hreflang="x-default" href="${SITE}">
+  <script type="application/ld+json">${ldjson(lang)}</script>
+  <!--/seo-->`;
+
+function bakeAll(html, lang) {
+  html = BAKE.put(html, "cases", BAKE.cases(data, lang));
+  html = BAKE.put(html, "tenders", BAKE.tenders(data, lang));
+  html = BAKE.put(html, "skills", BAKE.skills(SK, lang));
+  return html.replace(/<!--seo-->[\s\S]*?<!--\/seo-->/, seo(lang));
+}
+
+// every element with data-i18n="key" gets the Ukrainian text (matching nested tags of the same name)
+function translate(html, dict) {
+  const open = /<([a-z0-9]+)\b[^>]*\sdata-i18n="([^"]+)"[^>]*>/gi;
+  let out = "", pos = 0, m;
+  while ((m = open.exec(html))) {
+    const tag = m[1].toLowerCase(), start = m.index + m[0].length;
+    const re = new RegExp(`<(/?)${tag}\\b[^>]*>`, "gi"); re.lastIndex = start;
+    let d = 1, mm, end = -1;
+    while ((mm = re.exec(html))) { if (mm[1]) { if (--d === 0) { end = mm.index; break; } } else if (!mm[0].endsWith("/>")) d++; }
+    if (end < 0 || typeof dict[m[2]] !== "string") continue;
+    out += html.slice(pos, start) + dict[m[2]];
+    pos = end; open.lastIndex = end;
+  }
+  return out + html.slice(pos);
+}
+
+// index.html (English) in place
+let en = rd("index.html");
+if (!en.includes("<!--seo-->")) en = en.replace(/(\n  <link rel="icon")/, "\n  <!--seo--><!--/seo-->$1");
+for (const [sel, name] of [['<ol class="clist" id="clist">', "cases"], ['<div class="also__track" id="alsoTrack">', "tenders"], ['<div class="sk-track">', "skills"]])
+  if (!en.includes(`<!--bake:${name}-->`)) en = en.replace(sel, `${sel}<!--bake:${name}--><!--/bake:${name}-->`);
+en = bakeAll(en, "en");
+wr("index.html", en);
+
+// ua/index.html: same page, Ukrainian texts, paths one folder up
+let ua = translate(en, I18N.uk);
+ua = ua.replace('<html lang="en"', '<html lang="uk" data-page="uk"')
+  .replace(/(=")((?:assets|css|js|vendor)\/)/g, "$1../$2")
+  .replace(/<title>[^<]*<\/title>/, `<title>${META.uk.title}</title>`)
+  .replace(/(<meta name="description" content=")[^"]*/, `$1${META.uk.desc}`)
+  .replace(/(<meta property="og:title" content=")[^"]*/, `$1${META.uk.title}`)
+  .replace(/(<meta property="og:description" content=")[^"]*/, `$1${META.uk.og}`)
+  .replace(/(<meta property="og:url" content=")[^"]*/, `$1${META.uk.url}`)
+  .replace(/(<meta property="og:image:alt" content=")[^"]*/, `$1${META.uk.title}`);
+if (!/og:locale/.test(ua)) ua = ua.replace(/(\n  <meta property="og:url")/, `\n  <meta property="og:locale" content="uk_UA">$1`);
+ua = bakeAll(ua, "uk");
+wr("ua/index.html", ua);
+
+const today = new Date().toISOString().slice(0, 10);
+wr("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${[SITE, SITE + "ua/"].map(u => `  <url>
+    <loc>${u}</loc>
+    <lastmod>${today}</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="${SITE}"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="${SITE}ua/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}"/>
+  </url>`).join("\n")}
+</urlset>
+`);
+wr("robots.txt", `User-agent: *
+Allow: /
+Disallow: /tools/
+
+Sitemap: ${SITE}sitemap.xml
+`);
+const p = s => String(s).replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+const E = I18N.en;
+wr("llms.txt", `# Olga Akimova — Senior SMM Specialist
+
+> ${META.en.desc}
+
+Site: ${SITE} (Ukrainian: ${SITE}ua/)
+Email: hello@itsolga.com · LinkedIn: https://www.linkedin.com/in/olha-akimova · Telegram: https://t.me/itsolz · Book a call: https://cal.com/olga-akimova
+Open to Senior SMM roles.
+
+## Summary
+- ${p(E["hero.n1"])}
+- ${p(E["hero.n2"])}
+- ${p(E["hero.n3"])}
+
+## Results (iGaming brands are under NDA)
+- 7M+ ${p(E["nums.big"])}
+- 500K+ ${p(E["nums.c1"])}
+- 3M+ ${p(E["nums.c2"])}
+- 10× ${p(E["nums.c3"])}
+- 20× ${p(E["nums.c4"])}
+- 6× ${p(E["nums.c5"])}
+- 7 ${p(E["nums.c6"])}
+
+## Skills
+${SK.en.map(s => `- ${s[0]}: ${s[1]} Tools: ${s[2].join(", ")}`).join("\n")}
+
+${BAKE.llmsCases(data)}`);
+console.log("built: index.html, ua/index.html, sitemap.xml, robots.txt, llms.txt");

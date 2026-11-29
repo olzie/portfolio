@@ -107,7 +107,7 @@
   const FRAMES = 120, BASE = 0.80;                   // soles at 80% of the frame height
   const CROP = { x: 65, y: 76, w: 757, h: 654, size: 900 };
   const phoneSet = isMobile();
-  const dir = phoneSet ? "assets/cat/seq-m/" : "assets/cat/seq/";
+  const dir = siteUrl(phoneSet ? "assets/cat/seq-m/" : "assets/cat/seq/");
   const canvas = $("#cat"), ctx = canvas.getContext("2d");
   const bmp = new Array(FRAMES);
   const loadFrame = i => new Promise(res => {
