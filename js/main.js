@@ -113,8 +113,10 @@
   const loadFrame = (i, first) => new Promise(res => {
     const im = new Image();
     im.decoding = "async";
-    // the loader waits for the first chunk only: those frames go to the front of the queue, the rest behind everything
-    im.fetchPriority = first ? "high" : "low";
+    // the frames after the first chunk go behind everything else. The first chunk keeps the normal priority: raised to
+    // "high" it competed with the fonts, the name was laid out once in a fallback font and the cat jumped when the real
+    // font arrived (Lighthouse: layout shift 0.17)
+    if (!first) im.fetchPriority = "low";
     im.onload = async () => {
       try { bmp[i] = window.createImageBitmap ? await createImageBitmap(im) : (await im.decode(), im); }
       catch (e) { bmp[i] = im; }
