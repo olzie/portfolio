@@ -7,6 +7,7 @@
 import fs from "node:fs";
 import vm from "node:vm";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const rd = f => fs.readFileSync(path.join(root, f), "utf8");
@@ -85,12 +86,22 @@ function translate(html, dict) {
   return out + html.slice(pos);
 }
 
+// minified copies of the scripts and the stylesheet (the pages load these; edit the plain files, never the .min ones).
+// cases.js stays as it is: the admin page writes it. Saves ~19 KB of JavaScript over the network.
+const MIN = ["i18n", "main", "cases-ui", "skills", "contact", "scroll"];
+const esb = (...args) => execFileSync("npx", ["--yes", "esbuild@0.24.2", ...args, "--minify", "--log-level=error"], { cwd: root, stdio: ["ignore", "inherit", "inherit"] });
+for (const n of MIN) esb(`js/${n}.js`, `--outfile=js/${n}.min.js`);
+esb("css/style.css", "--outfile=css/style.min.css");
+const useMin = html => html
+  .replace(new RegExp(`(js/(?:${MIN.join("|")}))(?:\\.min)?\\.js\\?v=`, "g"), "$1.min.js?v=")
+  .replace(/css\/style(?:\.min)?\.css\?v=/g, "css/style.min.css?v=");
+
 // index.html (English) in place
 let en = rd("index.html");
 if (!en.includes("<!--seo-->")) en = en.replace(/(\n  <link rel="icon")/, "\n  <!--seo--><!--/seo-->$1");
 for (const [sel, name] of [['<ol class="clist" id="clist">', "cases"], ['<div class="also__track" id="alsoTrack">', "tenders"], ['<div class="sk-track">', "skills"]])
   if (!en.includes(`<!--bake:${name}-->`)) en = en.replace(sel, `${sel}<!--bake:${name}--><!--/bake:${name}-->`);
-en = bakeAll(en, "en");
+en = useMin(bakeAll(en, "en"));
 wr("index.html", en);
 
 // ua/index.html: same page, Ukrainian texts, paths one folder up

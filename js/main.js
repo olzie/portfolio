@@ -110,9 +110,11 @@
   const dir = siteUrl(phoneSet ? "assets/cat/seq-m/" : "assets/cat/seq/");
   const canvas = $("#cat"), ctx = canvas.getContext("2d");
   const bmp = new Array(FRAMES);
-  const loadFrame = i => new Promise(res => {
+  const loadFrame = (i, first) => new Promise(res => {
     const im = new Image();
     im.decoding = "async";
+    // the loader waits for the first chunk only: those frames go to the front of the queue, the rest behind everything
+    im.fetchPriority = first ? "high" : "low";
     im.onload = async () => {
       try { bmp[i] = window.createImageBitmap ? await createImageBitmap(im) : (await im.decode(), im); }
       catch (e) { bmp[i] = im; }
@@ -136,7 +138,7 @@
     const worker = () => k < list.length ? loadFrame(list[k++]).then(worker) : Promise.resolve();
     return Promise.all(Array.from({ length: Math.min(PAR, list.length) }, worker));
   };
-  const firstLoads = chunks[0].map(loadFrame);          // first chunk: all at once (HTTP/2 multiplexes)
+  const firstLoads = chunks[0].map(i => loadFrame(i, true));   // first chunk: all at once (HTTP/2 multiplexes)
   Promise.all(firstLoads).then(() => chunks.slice(1).reduce((p, c) => p.then(() => loadChunk(c)), Promise.resolve()));
 
   const nearest = i => {
@@ -468,6 +470,7 @@
   function finishLoader() {
     scrollTo(0, 0);                                      // undo any scroll that slipped in during loading
     body.classList.remove("is-loading"); document.documentElement.classList.remove("is-loading");
+    window.__siteReady = true; document.dispatchEvent(new Event("site:ready"));   // below-the-fold images start loading now
     setScale(); fitTitle(); fit(); measure();
     if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
     onScroll();

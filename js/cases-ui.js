@@ -203,14 +203,19 @@
     ...SMALL.map(i => ({ kind: "c", id: i, name: ALL[i].name, logo: ALL[i].logo }))
   ];
   const one = (x, hidden) => `<button class="also__item${x.kind === "t" ? " is-tender" : ""}" type="button" data-k="${x.kind}" data-id="${x.id}"${hidden ? ' tabindex="-1" aria-hidden="true"' : ""} aria-label="${x.name}">${
-    x.logo ? `<img src="${x.logo}" alt="" decoding="async">` : `<span>${x.name}</span>`}</button>`;
+    x.logo ? `<img data-src="${x.logo}" alt="" decoding="async">` : `<span>${x.name}</span>`}</button>`;
   const sep = `<i aria-hidden="true"></i>`;
   track.innerHTML = items.map(x => one(x) + sep).join("") + items.map(x => one(x, true) + sep).join("");   // twice, so the loop is seamless
   // round logos get taller, long wordmarks shorter, so they all read the same size.
   // The line starts moving only once every logo has its size: a logo that resized mid-loop changed
   // the track's width and made the whole line jump.
   const imgs = [...track.querySelectorAll("img")];
-  Promise.all(imgs.map(im => (im.complete && im.naturalWidth ? Promise.resolve() : new Promise(r => { im.onload = im.onerror = r; })).then(() => {
+  // the logos (≈30 files) wait until the loader has gone, so on a slow connection they don't hold up the cat's frames;
+  // the line sits below the first screen, so they are in long before anyone scrolls there
+  const startLogos = () => imgs.forEach(im => { if (!im.src) im.src = im.dataset.src; });
+  if (window.__siteReady || !document.documentElement.classList.contains("is-loading")) startLogos();
+  else { document.addEventListener("site:ready", startLogos, { once: true }); setTimeout(startLogos, 8000); }
+  Promise.all(imgs.map(im => (im.src && im.complete && im.naturalWidth ? Promise.resolve() : new Promise(r => { im.onload = im.onerror = r; })).then(() => {
     const ar = im.naturalWidth / im.naturalHeight || 3;
     im.style.height = `calc(var(--lh) * ${Math.min(1.85, Math.max(0.66, Math.sqrt(2.6 / ar))).toFixed(2)})`;
   }))).then(() => track.classList.add("is-ready"));
