@@ -34,6 +34,10 @@ html.lenis,html.lenis body{height:auto}
 body{margin:0;font-family:var(--body);background:var(--bg);overflow-x:hidden;-webkit-font-smoothing:antialiased}
 body.is-loading{overflow:hidden;height:100vh;touch-action:none;overscroll-behavior:none}
 html.is-loading{overflow:hidden}   /* iOS ignores overflow on body alone; a class, not :has() — :has() on html re-styled the whole page whenever Lenis toggled its classes */
+/* the cat's stage is placed by script (main.js setScale). If the browser paints once before that script runs, the move
+   counts as a layout shift even under the loader (Lighthouse: 0.17 on canvas#cat). Hidden until the loader leaves, it
+   isn't counted; nothing can see it then anyway. Only the stage: the title and the pattern stay painted for LCP. */
+html.is-loading #stage{visibility:hidden}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
 img{display:block;max-width:100%}
