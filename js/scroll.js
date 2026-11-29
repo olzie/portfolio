@@ -6,6 +6,7 @@
 (() => {
   const host = location.hostname.replace(/^www\./, "");
   if (host !== "itsolga.com") return;
+  if (/[?&]nostats\b/.test(location.search)) return;   // itsolga.com/?nostats: the page without this script, to compare on a phone
   // read the utm tags (from a short link like itsolga.com/go/li) and take them off the address bar, so the page shows
   // a clean itsolga.com and a copied link doesn't carry someone else's tags along
   const q = new URLSearchParams(location.search);
@@ -47,10 +48,17 @@
     const share = en.intersectionRect.height / Math.max(1, innerHeight);
     ratio.set(id, share);
     if (!reached.has(id) && (en.intersectionRatio >= .25 || share >= .5)) { reached.add(id); push("reach", id); }
-  }), { threshold: [0, .1, .25, .5, .75, 1] });
+  }), { threshold: [0, .25, .5, 1] });
   blocks.forEach(b => io.observe(b));
-  let depth = 0;
-  const onScroll = () => { const h = document.documentElement.scrollHeight - innerHeight; if (h > 0) depth = Math.max(depth, Math.min(100, scrollY / h * 100)); };
+  // scroll depth. The page height is read only when it changes (ResizeObserver runs after layout), never inside the
+  // scroll handler: reading it there forced a layout on every scroll event, while the skills panels and the cat
+  // redraw every frame, and phones dropped frames in the skills block.
+  let depth = 0, docH = 0;
+  const measure = () => { docH = document.documentElement.scrollHeight - innerHeight; };
+  if (window.ResizeObserver) new ResizeObserver(measure).observe(document.body);
+  addEventListener("resize", measure, { passive: true });
+  addEventListener("load", measure);
+  const onScroll = () => { if (docH > 0) depth = Math.max(depth, Math.min(100, scrollY / docH * 100)); };
   addEventListener("scroll", onScroll, { passive: true });
   setInterval(() => {
     if (document.visibilityState !== "visible") return;
