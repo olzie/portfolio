@@ -312,7 +312,9 @@
     const solesMax = bh - 138 - hudH - 14;            // above the note (CSS: .hud bottom 138), leaving a little room for the reflection
     const earsMin = titleBottom - 14;                  // the ear tips reach a little onto the role line, drawn over the letters
     const span = solesMax - earsMin;                    // ears-to-soles is 70% of the stage
-    const size = clamp(span / 0.70, 340, 600);         // the cat is the hero of the first screen: as big as the space allows
+    // the cat is the hero of the first screen: as big as the space allows. Never bigger than the space, though: tablets held
+    // upright give the 390-wide artboard a short height, and a 340 minimum pushed the cat's head over "Senior SMM Specialist"
+    const size = clamp(span / 0.70, 160, 600);
     const soles = solesMax - Math.max(0, span - 0.70 * size) * 0.35;   // tall screens: the cat stays close to the note under it
     Object.assign(stage.style, {
       width: size + "px", height: size + "px",
