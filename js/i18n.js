@@ -152,6 +152,11 @@ window.setLang = function (lang) {
     const v = dict[el.dataset.i18n];
     if (typeof v === "string") el.innerHTML = v;
   });
+  // names for buttons that show only an icon on some screens (screen readers read these)
+  document.querySelectorAll("[data-i18n-label]").forEach(el => {
+    const v = dict[el.dataset.i18nLabel];
+    if (typeof v === "string") el.setAttribute("aria-label", v.replace(/<[^>]+>/g, ""));
+  });
   document.querySelectorAll(".lang__btn").forEach(b => b.classList.toggle("is-active", b.dataset.lang === lang));
   const sw = document.querySelector(".lang");
   if (sw) sw.dataset.active = lang;

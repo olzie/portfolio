@@ -53,7 +53,7 @@ body::after{
 .loader.is-done{opacity:0;pointer-events:none}
 .loader__line{width:min(220px,50vw);height:1px;background:rgba(156,188,255,.14);overflow:hidden}
 .loader__line i{display:block;height:100%;width:100%;background:var(--blue-hi);box-shadow:0 0 8px var(--blue);transform:scaleX(0);transform-origin:left}
-.loader__count{color:var(--dim);font-variant-numeric:tabular-nums;letter-spacing:.12em}
+.loader__count{color:var(--dim);font-variant-numeric:tabular-nums;letter-spacing:.12em;min-width:5ch;text-align:center}   /* fixed width: "0%" growing to "100%" no longer nudges the bar (layout shift) */
 
 /* ============ SCROLL PROGRESS ============ */
 .progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;pointer-events:none;background:rgba(120,150,255,.08)}

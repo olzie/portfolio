@@ -94,7 +94,8 @@ en = bakeAll(en, "en");
 wr("index.html", en);
 
 // ua/index.html: same page, Ukrainian texts, paths one folder up
-let ua = translate(en, I18N.uk);
+let ua = translate(en, I18N.uk)
+  .replace(/aria-label="[^"]*" data-i18n-label="([^"]+)"/g, (m, k) => typeof I18N.uk[k] === "string" ? `aria-label="${I18N.uk[k].replace(/<[^>]+>/g, "")}" data-i18n-label="${k}"` : m);
 ua = ua.replace('<html lang="en"', '<html lang="uk" data-page="uk"')
   .replace(/(=")((?:assets|css|js|vendor)\/)/g, "$1../$2")
   .replace(/<title>[^<]*<\/title>/, `<title>${META.uk.title}</title>`)
