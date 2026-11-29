@@ -49,7 +49,12 @@ const ldjson = lang => JSON.stringify({
     knowsLanguage: ["en", "uk"]
   }
 });
+// Only the site's own script files may run. The site has no inline scripts (the JSON-LD block is data, not code), so
+// nothing of ours is affected; what it stops is script that something along the way pastes into the page, like
+// Cloudflare's bot-detection snippet, which the free plan keeps adding even with Bot Fight Mode off.
+const CSP = "script-src 'self'; object-src 'none'; base-uri 'self'";
 const seo = lang => `<!--seo-->
+  <meta http-equiv="Content-Security-Policy" content="${CSP}">
   <link rel="canonical" href="${META[lang].url}">
   <link rel="alternate" hreflang="en" href="${SITE}">
   <link rel="alternate" hreflang="uk" href="${SITE}ua/">
