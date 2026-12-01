@@ -9,7 +9,7 @@
   const section = document.getElementById("skills");
   if (!section) return;
   const track = section.querySelector(".sk-track"), halo = section.querySelector(".sk-halo"), num = section.querySelector("#skNum"), bar = section.querySelector("#skBar");
-  const lang = () => (window.currentLang === "uk" ? "uk" : "en");
+  const lang = () => (SK[window.currentLang] ? window.currentLang : "en");
   const SK = {
     en: [
       ["Strategy", "Positioning, content systems, channel launches from zero, end-to-end SMM direction.", ["Notion", "Jira", "Trello", "Asana"]],
@@ -28,6 +28,15 @@
       ["Ком'юніті", "Telegram, WhatsApp і Discord: VIP-чати, промо-дропи, залучення й утримання.", ["Telegram", "WhatsApp", "Discord"]],
       ["Інфлюенсери", "Колаборації з кріейторами та амбасадори за контрактом.", ["TrendHero", "HypeAuditor"]],
       ["Аналітика", "KPI, звіти й експерименти з росту, з яких складається наступний план.", ["Meta Business Suite", "Внутрішня CRM", "Google Analytics 4", "AppsFlyer", "TrendHero"]]
+    ],
+    ru: [
+      ["Стратегия", "Позиционирование, контент-системы, запуск каналов с нуля, SMM-направление от начала до конца.", ["Notion", "Jira", "Trello", "Asana"]],
+      ["AI-продакшн", "AI-видео, виртуальные креаторы и автоматизация контента. Вдвое больше контента той же командой.", ["Claude", "Midjourney", "Seedance", "Nano Banana", "Higgsfield"]],
+      ["Контент", "Reels, TikTok, карусели и сторис с локализацией на несколько языков.", ["Figma", "Canva", "CapCut", "Premiere Pro", "Final Cut Pro", "Lightroom"]],
+      ["Платформы", "Нативные форматы, тон и механики роста для каждой сети, от лент до мессенджеров.", ["Instagram", "Facebook", "TikTok", "X (Twitter)", "YouTube", "Telegram", "WhatsApp", "Discord"]],
+      ["Комьюнити", "Telegram, WhatsApp и Discord: VIP-чаты, промо-дропы, вовлечение и удержание.", ["Telegram", "WhatsApp", "Discord"]],
+      ["Инфлюенсеры", "Коллаборации с креаторами и амбассадоры по контракту.", ["TrendHero", "HypeAuditor"]],
+      ["Аналитика", "KPI, отчёты и эксперименты с ростом, из которых складывается следующий план.", ["Meta Business Suite", "Внутренняя CRM", "Google Analytics 4", "AppsFlyer", "TrendHero"]]
     ]
   };
   const N = SK.en.length, pad = n => String(n).padStart(2, "0");

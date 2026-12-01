@@ -1,6 +1,8 @@
-// Writes the readable text into the HTML and makes the Ukrainian page. Run after changing texts: node tools/build.mjs
+// Writes the readable text into the HTML and makes the Ukrainian and Russian pages. Run after changing texts: node tools/build.mjs
 //   index.html      case list, tenders and skills written in (English); canonical, hreflang, JSON-LD
 //   ua/index.html   the same page in Ukrainian at itsolga.com/ua/ (texts from js/i18n.js)
+//   ru/index.html   the same page in Russian at itsolga.com/ru/: reachable by link and by the switch, kept out of search
+//                   (noindex, not in the sitemap or hreflang), as Olga chose
 //   sitemap.xml, robots.txt, llms.txt
 // index.html is both the source and the result: only the parts between <!--bake:…--> markers and the <!--seo-->
 // block are rewritten, so running it twice changes nothing.
@@ -35,7 +37,11 @@ const META = {
   uk: { url: SITE + "ua/", locale: "uk_UA",
         title: "Ольга Акімова — Senior SMM Specialist",
         desc: "Ольга Акімова — Senior SMM Specialist, 6+ років у соцмережах для США, Європи, LATAM, Азії, Африки та ОАЕ, з них 2+ роки в iGaming. SMM-стратегія, контент, ком'юніті, ріст і AI-контент.",
-        og: "Senior SMM Specialist. 6+ років, 2+ в iGaming. Запуски з нуля, органічний ріст, AI-контент." }
+        og: "Senior SMM Specialist. 6+ років, 2+ в iGaming. Запуски з нуля, органічний ріст, AI-контент." },
+  ru: { url: SITE + "ru/", locale: "ru_RU",
+        title: "Ольга Акимова — Senior SMM Specialist",
+        desc: "Ольга Акимова — Senior SMM Specialist, 6+ лет в соцсетях для США, Европы, LATAM, Азии, Африки и ОАЭ, из них 2+ года в iGaming. SMM-стратегия, контент, комьюнити, рост и AI-контент.",
+        og: "Senior SMM Specialist. 6+ лет, 2+ в iGaming. Запуски с нуля, органический рост, AI-контент." }
 };
 const ldjson = lang => JSON.stringify({
   "@context": "https://schema.org",
@@ -54,7 +60,10 @@ const ldjson = lang => JSON.stringify({
 // nothing of ours is affected; what it stops is script that something along the way pastes into the page, like
 // Cloudflare's bot-detection snippet, which the free plan keeps adding even with Bot Fight Mode off.
 const CSP = "script-src 'self'; object-src 'none'; base-uri 'self'";
-const seo = lang => `<!--seo-->
+const seo = lang => lang === "ru" ? `<!--seo-->
+  <meta http-equiv="Content-Security-Policy" content="${CSP}">
+  <meta name="robots" content="noindex, follow">
+  <!--/seo-->` : `<!--seo-->
   <meta http-equiv="Content-Security-Policy" content="${CSP}">
   <link rel="canonical" href="${META[lang].url}">
   <link rel="alternate" hreflang="en" href="${SITE}">
@@ -104,20 +113,24 @@ for (const [sel, name] of [['<ol class="clist" id="clist">', "cases"], ['<div cl
 en = useMin(bakeAll(en, "en"));
 wr("index.html", en);
 
-// ua/index.html: same page, Ukrainian texts, paths one folder up
-let ua = translate(en, I18N.uk)
-  .replace(/aria-label="[^"]*" data-i18n-label="([^"]+)"/g, (m, k) => typeof I18N.uk[k] === "string" ? `aria-label="${I18N.uk[k].replace(/<[^>]+>/g, "")}" data-i18n-label="${k}"` : m);
-ua = ua.replace('<html lang="en"', '<html lang="uk" data-page="uk"')
-  .replace(/(=")((?:assets|css|js|vendor)\/)/g, "$1../$2")
-  .replace(/<title>[^<]*<\/title>/, `<title>${META.uk.title}</title>`)
-  .replace(/(<meta name="description" content=")[^"]*/, `$1${META.uk.desc}`)
-  .replace(/(<meta property="og:title" content=")[^"]*/, `$1${META.uk.title}`)
-  .replace(/(<meta property="og:description" content=")[^"]*/, `$1${META.uk.og}`)
-  .replace(/(<meta property="og:url" content=")[^"]*/, `$1${META.uk.url}`)
-  .replace(/(<meta property="og:image:alt" content=")[^"]*/, `$1${META.uk.title}`);
-if (!/og:locale/.test(ua)) ua = ua.replace(/(\n  <meta property="og:url")/, `\n  <meta property="og:locale" content="uk_UA">$1`);
-ua = bakeAll(ua, "uk");
-wr("ua/index.html", ua);
+// ua/index.html and ru/index.html: same page, texts in that language, paths one folder up
+function localPage(lang, dir) {
+  const D = I18N[lang], M = META[lang];
+  let h = translate(en, D)
+    .replace(/aria-label="[^"]*" data-i18n-label="([^"]+)"/g, (m, k) => typeof D[k] === "string" ? `aria-label="${D[k].replace(/<[^>]+>/g, "")}" data-i18n-label="${k}"` : m);
+  h = h.replace('<html lang="en"', `<html lang="${lang}" data-page="${lang}"`)
+    .replace(/(=")((?:assets|css|js|vendor)\/)/g, "$1../$2")
+    .replace(/<title>[^<]*<\/title>/, `<title>${M.title}</title>`)
+    .replace(/(<meta name="description" content=")[^"]*/, `$1${M.desc}`)
+    .replace(/(<meta property="og:title" content=")[^"]*/, `$1${M.title}`)
+    .replace(/(<meta property="og:description" content=")[^"]*/, `$1${M.og}`)
+    .replace(/(<meta property="og:url" content=")[^"]*/, `$1${M.url}`)
+    .replace(/(<meta property="og:image:alt" content=")[^"]*/, `$1${M.title}`);
+  if (!/og:locale/.test(h)) h = h.replace(/(\n  <meta property="og:url")/, `\n  <meta property="og:locale" content="${M.locale}">$1`);
+  wr(dir + "/index.html", bakeAll(h, lang));
+}
+localPage("uk", "ua");
+localPage("ru", "ru");
 
 const today = new Date().toISOString().slice(0, 10);
 wr("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
@@ -165,4 +178,4 @@ Open to Senior SMM roles.
 ${SK.en.map(s => `- ${s[0]}: ${s[1]} Tools: ${s[2].join(", ")}`).join("\n")}
 
 ${BAKE.llmsCases(data)}`);
-console.log("built: index.html, ua/index.html, sitemap.xml, robots.txt, llms.txt");
+console.log("built: index.html, ua/index.html, ru/index.html, sitemap.xml, robots.txt, llms.txt");

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ru" data-page="ru" class="is-loading">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ольга Акимова — Senior SMM Specialist</title>
+  <meta name="description" content="Ольга Акимова — Senior SMM Specialist, 6+ лет в соцсетях для США, Европы, LATAM, Азии, Африки и ОАЭ, из них 2+ года в iGaming. SMM-стратегия, контент, комьюнити, рост и AI-контент.">
+  <meta name="theme-color" content="#04060c">
+  <meta property="og:title" content="Ольга Акимова — Senior SMM Specialist">
+  <meta property="og:description" content="Senior SMM Specialist. 6+ лет, 2+ в iGaming. Запуски с нуля, органический рост, AI-контент.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:url" content="https://itsolga.com/ru/">
+  <meta property="og:image" content="https://itsolga.com/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ольга Акимова — Senior SMM Specialist">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://itsolga.com/assets/og.jpg">
+  <!--seo-->
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'self'">
+  <meta name="robots" content="noindex, follow">
+  <!--/seo-->
+  <link rel="icon" href="../assets/favicon.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#04060c">
+  <!-- the faint dollar pattern on the first screen is what Lighthouse measures as the largest element; it is in the CSS, so the browser would find it late -->
+  <link rel="preload" href="../assets/dollars.svg" as="image" type="image/svg+xml" fetchpriority="high">
+  <link rel="preload" href="../assets/fonts/unbounded-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/unbounded-cyrillic-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/unbounded-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/cat/seq/000.webp?v=20261126a" as="image" media="(min-aspect-ratio: 3/4)">
+  <link rel="preload" href="../assets/cat/seq-m/000.webp?v=20261126a" as="image" media="(max-aspect-ratio: 3/4)">
+  <link rel="stylesheet" href="../css/style.min.css?v=20261134c">
+  <!-- scripts start downloading right away but run after the page is parsed, in this order -->
+  <script defer src="../vendor/lenis.min.js"></script>
+  <script defer src="../js/i18n.min.js?v=20261134c"></script>
+  <script defer src="../js/main.min.js?v=20261134c"></script>
+  <script defer src="../js/cases.js?v=20261134c"></script>
+  <script defer src="../js/cases-ui.min.js?v=20261134c"></script>
+  <script defer src="../js/skills.min.js?v=20261134c"></script>
+  <script defer src="../js/contact.min.js?v=20261134c"></script>
+  <script defer src="../js/scroll.min.js?v=20261134c"></script>
+</head>
+<body class="is-loading">
+
+  <!-- ================= LOADER =================
+       Minimal: a thin line and a small number while the cat frames load. -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__line"><i id="loaderBar"></i></div>
+    <div class="loader__count mono" id="loaderCount">0%</div>
+  </div>
+
+  <!-- scroll progress: how much of the page is behind you -->
+  <div class="progress" aria-hidden="true"><i id="scrollProgress"></i></div>
+
+  <!-- ================= HEADER ================= -->
+  <header class="header" id="header">
+    <nav class="header__right" aria-label="Main">
+      <div class="lang glass" role="group" aria-label="Language">
+        <i class="lang__pill" aria-hidden="true"></i>
+        <button class="lang__btn" data-lang="en" type="button">EN</button>
+        <button class="lang__btn" data-lang="uk" type="button">UA</button>
+        <button class="lang__btn" data-lang="ru" type="button">RU</button>
+      </div>
+      <a class="pill pill--cta glass" href="https://cal.com/olga-akimova" target="_blank" rel="noopener" aria-label="Book a call">
+        <span data-i18n="nav.talk">Поговорим</span>
+        <span class="pill__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.12.37 2.33.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>
+        </span>
+      </a>
+      <button class="pill pill--menu glass" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Меню" data-i18n-label="nav.menu">
+        <span data-i18n="nav.menu">Меню</span>
+        <span class="burger" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- ================= MENU OVERLAY ================= -->
+  <!-- liquid-glass refraction (used by Chromium; other browsers fall back to blur) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="lg-refract" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="noise"/>
+      <feGaussianBlur in="noise" stdDeviation="2" result="soft"/>
+      <feDisplacementMap in="SourceGraphic" in2="soft" scale="38" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+
+  <div class="menu" id="menu" aria-hidden="true">
+    <div class="menu__grid"></div>
+    <ul class="menu__list">
+      <li><a href="#top"><span class="mono">01</span><b data-i18n="menu.home">Главная</b></a></li>
+      <li><a href="#numbers"><span class="mono">02</span><b data-i18n="menu.numbers">Цифры</b></a></li>
+      <li><a href="#cases"><span class="mono">03</span><b data-i18n="menu.cases">Кейсы</b></a></li>
+      <li><a href="#skills"><span class="mono">04</span><b data-i18n="menu.skills">Навыки</b></a></li>
+      <li><a href="#contact"><span class="mono">05</span><b data-i18n="menu.contact">Контакты</b></a></li>
+    </ul>
+  </div>
+
+  <main id="top">
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="hero">
+      <div class="hero__pin">
+        <!-- full-bleed atmosphere -->
+        <div class="hero__bg" aria-hidden="true">
+          <div class="hero__pattern"></div>
+          <div class="hero__light"></div>
+          <div class="hero__light hero__light--wide"></div>
+          <div class="hero__floor"></div>
+          <div class="haze haze--back"></div>
+        </div>
+
+        <!-- the composition: a fixed artboard (1440×900, or 390×844 on portrait screens)
+             scaled as one piece, so nothing shifts when the window or zoom changes -->
+        <div class="board" id="board">
+          <i class="corner corner--tl" aria-hidden="true"></i>
+          <i class="corner corner--br" aria-hidden="true"></i>
+
+          <h1 class="hero__title" id="heroTitle">
+            <span class="sr" data-i18n="hero.sr">Ольга Акимова — Senior SMM Specialist</span>
+            <span class="hero__row" id="heroRow" aria-hidden="true">
+              <span class="hero__mask"><span class="hero__word" data-i18n="hero.first">ОЛЬГА</span></span>
+              <span class="hero__mask"><span class="hero__word" data-i18n="hero.last">АКИМОВА</span></span>
+            </span>
+            <span class="hero__mask hero__mask--role" aria-hidden="true"><span class="hero__role" data-i18n="hero.role">SENIOR <em>SMM</em> SPECIALIST</span></span>
+          </h1>
+
+          <ul class="hero__list mono" aria-label="Focus">
+            <li>iGAMING</li>
+            <li data-i18n="hero.l2">СТРАТЕГИЯ</li>
+            <li data-i18n="hero.l3">КОНТЕНТ</li>
+            <li data-i18n="hero.l4">РОСТ</li>
+          </ul>
+
+          <div class="hero__stage" id="stage">
+            <canvas class="cat" id="cat" role="img" aria-label="Black cat mascot in a hoodie"></canvas>
+          </div>
+
+          <!-- HUD labels (appear while the cat turns) -->
+          <div class="hud hud--1">
+            <span class="hud__tag mono" data-i18n="hero.t1">РОЛЬ</span>
+            <p class="mono" data-i18n="hero.n1"><span class="hud__dup">SENIOR SMM SPECIALIST. <br></span>6+ ЛЕТ В СОЦСЕТЯХ. <br>В ПРОШЛОМ TEAM LEAD.</p>
+          </div>
+          <div class="hud hud--2">
+            <span class="hud__tag mono" data-i18n="hero.t2">iGAMING</span>
+            <p class="mono" data-i18n="hero.n2">2+ ГОДА В iGAMING. <br>LATAM, АФРИКА, ТУРЦИЯ. <br>ЗАПУСКИ С НУЛЯ.</p>
+          </div>
+          <div class="hud hud--3">
+            <span class="hud__tag mono" data-i18n="hero.t3">AI</span>
+            <p class="mono" data-i18n="hero.n3">AI-КОНТЕНТ И АВТОМАТИЗАЦИЯ. <br>ВИРТУАЛЬНЫЕ КРЕАТОРЫ. <br>×2 КОНТЕНТА БЕЗ НОВЫХ ЛЮДЕЙ.</p>
+          </div>
+
+          <a class="cta glass magnetic" href="mailto:hello@itsolga.com">
+            <span class="cta__text" data-i18n="hero.cta">Поработаем?</span>
+            <span class="cta__arrow" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><path d="M10 24h26M26 13l11 11-11 11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg>
+            </span>
+          </a>
+
+          <div class="hero__scroll mono"><i></i><span data-i18n="hero.scroll">ЛИСТАЙ ДАЛЬШЕ</span></div>
+        </div>
+
+        <div class="haze haze--front" aria-hidden="true"></div>
+        <div class="vignette" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- placeholder so the hero pin has room to finish; next blocks go here -->
+    <!-- ================= NUMBERS ================= -->
+    <section class="nums" id="numbers">
+      <div class="nums__in">
+        <header class="nums__head">
+          <h2 class="nums__title" data-i18n="nums.title">Коротко <br>о результатах</h2>
+          <p class="nums__note mono" data-i18n="nums.note">iGaming-бренды под NDA, <br>поэтому без названий.</p>
+        </header>
+        <div class="nums__hero">
+          <div class="nums__big"><span class="sr">7M+</span><span class="count" aria-hidden="true" data-to="7">7</span><span aria-hidden="true">M</span><em aria-hidden="true">+</em></div>
+          <p class="nums__lbl mono" data-i18n="nums.big">Органических просмотров одного видео</p>
+        </div>
+        <ul class="nums__grid">
+          <li class="cell" style="--i:0">
+            <div class="cell__num"><span class="sr">500K+</span><span class="count" aria-hidden="true" data-to="500">500</span><span aria-hidden="true">K</span><em aria-hidden="true">+</em></div>
+            <p class="cell__lbl mono" data-i18n="nums.c1">Органического охвата в месяц <br>на одном проекте</p>
+          </li>
+          <li class="cell" style="--i:1">
+            <div class="cell__num"><span class="sr">3M+</span><span class="count" aria-hidden="true" data-to="3">3</span><span aria-hidden="true">M</span><em aria-hidden="true">+</em></div>
+            <p class="cell__lbl mono" data-i18n="nums.c2">Просмотров за первый месяц <br>новой страницы</p>
+          </li>
+          <li class="cell" style="--i:2">
+            <div class="cell__num"><span class="sr">10×</span><span class="count" aria-hidden="true" data-to="10">10</span><em aria-hidden="true">×</em></div>
+            <p class="cell__lbl mono" data-i18n="nums.c3">Рост охвата страницы <br>чуть больше чем за год</p>
+          </li>
+          <li class="cell" style="--i:3">
+            <div class="cell__num"><span class="sr">20×</span><span class="count" aria-hidden="true" data-to="20">20</span><em aria-hidden="true">×</em></div>
+            <p class="cell__lbl mono" data-i18n="nums.c4">Рост посещений страницы <br>за то же время</p>
+          </li>
+          <li class="cell" style="--i:4">
+            <div class="cell__num"><span class="sr">6×</span><span class="count" aria-hidden="true" data-to="6">6</span><em aria-hidden="true">×</em></div>
+            <p class="cell__lbl mono" data-i18n="nums.c5">Рост числа <br>подписчиков в Instagram</p>
+          </li>
+          <li class="cell" style="--i:5">
+            <div class="cell__num"><span class="sr">7</span><span class="count" aria-hidden="true" data-to="7">7</span><em aria-hidden="true"></em></div>
+            <p class="cell__lbl mono" data-i18n="nums.c6">Языков, на которых я вела <br>контент одновременно</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= CASES OUTSIDE iGAMING ================= -->
+    <section class="cases" id="cases">
+      <!-- soft glow in the hovered brand's colour, drifts after the cursor (desktop) -->
+      <div class="cglow-wrap" aria-hidden="true"><div class="cglow" id="cglow"></div></div>
+      <div class="cases__in">
+        <header class="cases__head">
+          <h2 class="cases__title" data-i18n="cases.title">Вне <br>iGaming</h2>
+          <div class="cases__count">
+            <span class="cases__row"><b class="cases__big" id="casesBrands">25</b><span class="cases__lbl mono" data-i18n="cases.brands">брендов</span></span>
+            <span class="cases__more"><b><em aria-hidden="true">+</em><span id="casesTenders">13</span></b> <span class="mono" data-i18n="cases.tenders">тендеров</span></span>
+            <p class="cases__note mono" data-i18n="cases.note">2020–2024</p>
+          </div>
+        </header>
+        <ol class="clist" id="clist"><!--bake:cases--><li class="bake"><h3>Join UP!</h3><p>Туризм · 2023–24 · PL, KZ, UA</p><p>Туроператор, три рынка и одна команда.</p><p>Вела SMM для Польши и Казахстана и присматривала за Украиной. Команда из четырёх: дизайнер, копирайтер, контент-мейкер и комьюнити-менеджер. Стратегия, кампании, бюджеты и отчёты.</p><ul><li><b>1M</b> охват в пик сезона, Казахстан</li><li><b>208K</b> охват в месяц в Польше</li><li><b>1,000</b> B2B-агентов в Telegram</li></ul><p>Что делала: Стратегия, Управление командой, Кампании, Инфлюенсеры, Отчёты</p></li><li class="bake"><h3>ENGin</h3><p>EdTech · 2022 · США, Украина</p><p>Объединяет украинских студентов с англоязычными волонтёрами. Росла без единой рекламы.</p><p>Контент-план и рубрики, визуал для постов и сторис, амбассадорская программа и комьюнити вокруг неё.</p><ul><li><b>+3,287</b> подписчиков в Instagram за 4 месяца, без рекламы</li><li><b>+908%</b> просмотров на YouTube</li><li><b>86</b> заявок в амбассадоры за первый месяц</li></ul><p>Что делала: Контент-план, Дизайн, Амбассадоры, Комьюнити, Отчёты</p></li><li class="bake"><h3>Kilinski</h3><p>HoReCa · 2023 · Украина</p><p>На День влюблённых все столы забронировали за три недели.</p><p>Стратегия и контент-планы, сторис и Reels, афиши событий, концепции съёмок и интеграции с локальными блогерами.</p><ul><li><b>108K</b> охват в месяц, +61.5%</li><li><b>+30%</b> запросов на события и съёмки</li><li><b>15+</b> сторис гостей в день с отметкой</li></ul><p>Что делала: Стратегия, Контент, Reels, Блогеры, Реклама</p></li><li class="bake"><h3>Appleroom</h3><p>Ритейл электроники · 2023–24 · Украина</p><p>Здесь у меня был узкий участок: сторис и аналитика.</p><p>Сторис от идеи до публикации: сценарии, дизайн, опросы и квизы. Плюс аналитика: на что реагирует аудитория, что поменять, и отчёты с выводами для команды.</p><p>Что делала: Сторис, Интерактив, Аналитика, Отчёты</p></li><li class="bake"><h3>Cukiernia</h3><p>HoReCa · 2023 · Украина</p><p>Старые львовские рецепты и новые заказы из Instagram.</p><p>Короткая SMM-стратегия, контент-планы, тексты, сторис с опросами и квизами, рекламные креативы и съёмки. Гости начали отмечать заведение примерно десять раз в день.</p><ul><li><b>+30%</b> заказов из соцсетей</li><li><b>100+</b> заказов в месяц из соцсетей</li><li><b>+27%</b> подписчиков за 3 месяца</li></ul><p>Что делала: Стратегия, Контент, Сторис, Съёмки, Реклама</p></li><li class="bake"><h3>Zolota Forel</h3><p>Гостеприимство · 2023 · Украина</p><p>Спа-отель со своим форелевым хозяйством: ужин гости ловят сами.</p><p>Контент и таргетированная реклама в Instagram и Facebook, более лёгкий тон, больше о хозяйстве, рыбалке и чанах. Отель и ресторан были забронированы независимо от сезона.</p><ul><li><b>11%</b> ER в Instagram</li><li><b>140K</b> охват в месяц в Instagram и Facebook</li><li><b>60+</b> новых подписчиков в месяц без рекламы</li></ul><p>Что делала: Контент, Тон, Сторис, Реклама, Розыгрыши</p></li><li class="bake"><h3>European Spa</h3><p>Гостеприимство · 2023 · ОАЭ</p><p>Массажный и спа-центр в пятизвёздочном отеле.</p><p>Контент-планы, монтаж Reels, ТЗ для дизайнеров, концепции съёмок, таргет и ответы в директе. Больше всего охватов принесло видео.</p><ul><li><b>+25%</b> обращений в директ</li></ul><p>Что делала: Контент-план, Reels, Съёмки, Таргет, Директ</p></li><li class="bake"><h3>Reeva</h3><p>FMCG · 2022 · Литва · работа в агентстве</p><p>Запуск в Литве был запланирован на конец февраля 2022. Успел только контент-план.</p><p>Контент-план, тексты для постов и сторис, ТЗ для дизайнеров, работа с переводчиком.</p><p>Что делала: Контент-план, Тексты, Локализация</p></li><li class="bake"><h3>Jaffa</h3><p>FMCG · 2022 · Украина · работа в агентстве</p><p>Один из самых известных брендов соков в Украине. Задача: чтобы о натуральных соках говорили.</p><p>Контент-планы, тексты для постов и сторис в Instagram и Facebook, розыгрыши, ТЗ и референсы для дизайнеров.</p><p>Что делала: Контент-план, Тексты, Розыгрыши, ТЗ для дизайна</p></li><li class="bake"><h3>Syoss</h3><p>FMCG · 2022 · Украина · работа в агентстве</p><p>Салонный уход за волосами дома. Посты и сторис в Facebook по рубрикам бренда.</p><p>Контент-планы, тексты, розыгрыши, ТЗ и референсы для дизайнеров и контент-мейкеров.</p><p>Что делала: Контент-план, Тексты, Розыгрыши, ТЗ для дизайна</p></li><li class="bake"><h3>Bonduelle</h3><p>FMCG · 2022 · Украина · работа в агентстве</p><p>Напоминали, что овощи есть круглый год.</p><p>Контент-план, тексты для Instagram и Facebook, активации и розыгрыши, ТЗ для дизайнеров.</p><p>Что делала: Контент-план, Тексты, Активации, ТЗ для дизайна</p></li><li class="bake"><h3>Vega Milk</h3><p>FMCG · 2022 · Украина · работа в агентстве</p><p>Украинское растительное молоко, и почему его стоит попробовать.</p><p>Контент-план, тексты для Instagram и Facebook, розыгрыши, ТЗ и референсы для дизайнеров.</p><p>Что делала: Контент-план, Тексты, Розыгрыши, ТЗ для дизайна</p></li><li class="bake"><h3>Myasna Lavka</h3><p>FMCG · 2022 · Украина · работа в агентстве</p><p>Меньше негативных отзывов и больше людей, которые заступаются за бренд.</p><p>Контент-план, тексты, розыгрыши, анонсы акций, ТЗ для дизайнеров, отчёты.</p><p>Что делала: Контент-план, Тексты, Розыгрыши, Отзывы, Отчёты</p></li><li class="bake"><h3>Bolgrad</h3><p>FMCG · 2022 · Украина · работа в агентстве</p><p>Украинский бренд напитков. Показывали, что он делает и где его купить.</p><p>Контент-план, тексты для Instagram и Facebook, активации и розыгрыши, ТЗ для дизайнеров.</p><p>Что делала: Контент-план, Тексты, Активации, ТЗ для дизайна</p></li><li class="bake"><h3>Re.Rechi</h3><p>Мода · 2022 · Украина</p><p>Небольшой молодёжный бренд одежды. Сторис, которые продают, и ответ за десять минут.</p><p>Визуальная концепция и иконки хайлайтов, продающие и интерактивные сторис, скрипты для директа.</p><ul><li><b>+36%</b> вовлечённости</li><li><b>+20%</b> среднего чека</li><li><b>10</b> минут максимум на ответ в директе</li></ul><p>Что делала: Визуал, Сторис, Скрипты для директа</p></li><li class="bake"><h3>Is This A Tattoo?</h3><p>Личный бренд · 2022 · мой проект</p><p>Моё хобби, хендпоук-тату. Пятнадцать записей за первый месяц на пятнадцать долларов рекламы.</p><p>Визуальный стиль, стратегия, посты и сторис, креативы и таргет, директ и записи. И сами тату.</p><ul><li><b>15+</b> записей за первый месяц</li><li><b>$15</b> на рекламу всего</li><li><b>+71%</b> среднего чека</li></ul><p>Что делала: Визуал, Контент, Таргет, Записи, Тату</p></li><li class="bake"><h3>Inaya Bridal</h3><p>Мода · 2021 · США</p><p>Свадебные платья на заказ. Просмотры принесли Reels и TikTok.</p><p>Контент-стратегия и продакшн для Instagram, Reels, TikTok, Pinterest и Facebook, а также работа с аудиторией.</p><ul><li><b>+478%</b> просмотров Reels</li><li><b>+160%</b> просмотров в TikTok</li><li><b>+77%</b> взаимодействий в Pinterest</li></ul><p>Что делала: Стратегия, Reels, TikTok, Pinterest, Комьюнити</p></li><li class="bake"><h3>Beauty Bears</h3><p>Бьюти · 2021 · Украина</p><p>Косметический бренд. Больше лидов и четыре коллаборации с инфлюенсерами в месяц.</p><p>Контент-план, посты, интерактивные сторис, дизайн, фото и видео, работа с инфлюенсерами. Бренд также вышел на makeup.ua.</p><ul><li><b>+19%</b> целевых лидов</li><li><b>4</b> коллаборации с инфлюенсерами в месяц</li></ul><p>Что делала: Контент-план, Сторис, Дизайн, Инфлюенсеры</p></li><li class="bake"><h3>PetSocial</h3><p>Pet care · 2021 · США</p><p>Бесплатная соцсеть для владельцев животных. Соцсети запускала с нуля.</p><p>SMM- и контент-стратегия, визуальная концепция, оформление аккаунтов, тексты, сторис, розыгрыши и инфлюенсеры.</p><ul><li><b>200+</b> установок приложения в США</li><li><b>500+</b> участников органических розыгрышей</li><li><b>4</b> интеграции с инфлюенсерами</li></ul><p>Что делала: Стратегия, Запуск, Тексты, Розыгрыши, Инфлюенсеры</p></li><li class="bake"><h3>Melancholy</h3><p>Дом и лайфстайл · 2020 · Украина</p><p>Соевые свечи в переработанном стекле, для вечеров наедине с собой.</p><p>Фото- и видеокреативы, таргет, сторис, посты и три-четыре коллаборации с блогерами в месяц.</p><ul><li><b>+280%</b> охвата и вовлечённости постов</li><li><b>+39%</b> лидов</li><li><b>+25%</b> продаж</li></ul><p>Что делала: Креативы, Таргет, Сторис, Блогеры</p></li><li class="bake"><h3>ProAm Dance</h3><p>Спорт · 2020 · Украина</p><p>Бальные танцы, где профессионал танцует с любителем.</p><p>Визуальная концепция и тон, оформление профиля, дизайн постов и сторис, анализ конкурентов, контент-план и интерактивные сторис.</p><p>Что делала: Визуал, Тон, Дизайн, Контент-план</p></li><li class="bake"><h3>Melisa Sadyk</h3><p>EdTech · 2020 · с Krasa Agency</p><p>Креативы для курса от владелицы digital-агентства, от анализа аудитории до тестов.</p><p>Анализ аудитории, концепция, тексты, статичные и анимированные креативы, видеотизеры, потом тесты и правки.</p><p>Что делала: Анализ, Концепция, Тексты, Креативы, Тесты</p></li><li class="bake"><h3>fade</h3><p>Потребительские товары · 2020 · Украина</p><p>Экологичные чехлы для iPhone и спокойный, здравый взгляд на экологию.</p><p>SMM-стратегия, тон, сегменты аудитории, контент-план, отчёты и рекомендации.</p><p>Что делала: Стратегия, Тон, Аудитория, Отчёты</p></li><li class="bake"><h3>MSHRM.LAB</h3><p>E-commerce · 2020 · Украина</p><p>Стикерпаки для тех, кто любит выделяться.</p><p>Визуальная концепция, контент и видео, дизайн сторис, съёмки и интернет-магазин на Tilda.</p><p>Что делала: Визуал, Видео, Съёмки, Интернет-магазин</p></li><li class="bake"><h3>Anti Intolerance Club</h3><p>Социальный проект · 2020</p><p>Студенческий проект о толерантности. С него я начала в SMM.</p><p>Анализ аудитории, брендинг аккаунта, визуальный стиль, посты и сторис и PDF-гайд на сайте и в Telegram. Жюри отметило визуал.</p><ul><li><b>100+</b> подписчиков в Instagram за 4 дня</li><li><b>150+</b> подписчиков в Telegram за 4 дня</li></ul><p>Что делала: Анализ, Брендинг, Дизайн, PDF-гайд</p></li><!--/bake:cases--></ol>
+      </div>
+      <div class="also">
+        <p class="also__label mono" data-i18n="cases.also">Тендеры и <br>небольшие проекты</p>
+        <div class="also__viewport"><div class="also__track" id="alsoTrack"><!--bake:tenders--><div class="bake"><h3>Тендеры и небольшие задачи</h3><p>Тендеры, которые помогала готовить, и короткие задачи в рамках больших аккаунтов.</p><ul><li><b>Lenovo</b> Тендер: анализ конкурентов, рубрикатор</li><li><b>Suzuki</b> Розыгрыши</li><li><b>Ultrashop</b> Тендер: контент конкурентов, референсы</li><li><b>Patricia Ledo</b> Тендер: анализ конкурентов</li><li><b>Forum Lviv</b> Тендер: анализ конкурентов</li><li><b>Stozhar</b> Тендер: анализ конкурентов, референсы для Reels</li><li><b>Royal Canin</b> Инфлюенсеры: подбор, ТЗ, согласование контента</li><li><b>Lipton</b> Розыгрыши</li><li><b>Nash Sik</b> Розыгрыши</li><li><b>Chudo-Chado</b> Розыгрыши и интеграции с инфлюенсерами</li><li><b>Herbalife</b> Розыгрыши</li><li><b>Luxury Spa Dubai</b> Контент-планы, ТЗ, Reels, съёмки, таргет, отчёты</li><li><b>Curtis</b> Розыгрыши, референсы, контент-план</li></ul></div><!--/bake:tenders--></div></div>
+      </div>
+    </section>
+
+    <section class="skills" id="skills" aria-labelledby="skTitle">
+      <div class="skills__pin">
+        <div class="sk-studio" aria-hidden="true"><div class="sk-beam"></div><div class="sk-floor"></div><div class="sk-vig"></div></div>
+        <span class="sk-corner sk-corner--tl" aria-hidden="true"></span><span class="sk-corner sk-corner--br" aria-hidden="true"></span>
+        <header class="sk-head">
+          <h2 class="sk-title" id="skTitle" data-i18n="skills.title">Навыки</h2>
+          <p class="sk-note mono" data-i18n="skills.note">Что я делаю, от стратегии до отчётов</p>
+        </header>
+        <div class="sk-stage"><div class="sk-halo" aria-hidden="true"></div><div class="sk-track"><!--bake:skills--><article class="bake"><h3>Стратегия</h3><p>Позиционирование, контент-системы, запуск каналов с нуля, SMM-направление от начала до конца.</p><p>Notion, Jira, Trello, Asana</p></article><article class="bake"><h3>AI-продакшн</h3><p>AI-видео, виртуальные креаторы и автоматизация контента. Вдвое больше контента той же командой.</p><p>Claude, Midjourney, Seedance, Nano Banana, Higgsfield</p></article><article class="bake"><h3>Контент</h3><p>Reels, TikTok, карусели и сторис с локализацией на несколько языков.</p><p>Figma, Canva, CapCut, Premiere Pro, Final Cut Pro, Lightroom</p></article><article class="bake"><h3>Платформы</h3><p>Нативные форматы, тон и механики роста для каждой сети, от лент до мессенджеров.</p><p>Instagram, Facebook, TikTok, X (Twitter), YouTube, Telegram, WhatsApp, Discord</p></article><article class="bake"><h3>Комьюнити</h3><p>Telegram, WhatsApp и Discord: VIP-чаты, промо-дропы, вовлечение и удержание.</p><p>Telegram, WhatsApp, Discord</p></article><article class="bake"><h3>Инфлюенсеры</h3><p>Коллаборации с креаторами и амбассадоры по контракту.</p><p>TrendHero, HypeAuditor</p></article><article class="bake"><h3>Аналитика</h3><p>KPI, отчёты и эксперименты с ростом, из которых складывается следующий план.</p><p>Meta Business Suite, Внутренняя CRM, Google Analytics 4, AppsFlyer, TrendHero</p></article><!--/bake:skills--></div></div>
+        <div class="sk-prog mono"><b id="skNum">01</b><i aria-hidden="true"><s id="skBar"></s></i><span>06</span></div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="ctTitle">
+      <div class="ct-bg" aria-hidden="true"><div class="ct-pattern"></div><div class="ct-light"></div><div class="ct-floor"></div><div class="ct-haze"></div><div class="ct-vig"></div></div>
+      <div class="ct-scrim" aria-hidden="true"></div>
+      
+      <div class="ct-in">
+        <h2 class="ct-title" id="ctTitle" data-i18n="contact.title">Познакомимся?</h2>
+        <p class="ct-lead mono" data-i18n="contact.lead">Ищете SMM-специалиста? Забронируйте звонок или возьмите CV. Есть проект? Откройте чат.</p>
+        <span class="ct-status mono" data-i18n="contact.status">Открыта к ролям Senior SMM</span>
+        <div class="ct-dock" id="ctDock">
+          <span class="ct-bar" aria-hidden="true"></span>
+          <a class="ct-app" style="--i:0" href="https://cal.com/olga-akimova" target="_blank" rel="noopener"><span class="ct-face ct-f-cal"><em data-i18n="contact.min">МИН</em><strong>20</strong></span><span class="ct-tip ct-tip--main mono" data-i18n="contact.call">Забронировать звонок</span><span class="ct-lbl" data-i18n="contact.callShort">Звонок</span><span class="ct-dot"></span></a>
+          <a class="ct-app" style="--i:1" href="https://www.linkedin.com/in/olha-akimova" target="_blank" rel="noopener"><span class="ct-face ct-f-in"><svg class="ct-ico"><use href="#ct-i-in"/></svg></span><span class="ct-tip mono">LinkedIn</span><span class="ct-lbl">LinkedIn</span><span class="ct-dot"></span></a>
+          <a class="ct-app" style="--i:2" href="https://t.me/itsolz" target="_blank" rel="noopener"><span class="ct-face ct-f-tg"><svg class="ct-ico"><use href="#ct-i-tg"/></svg></span><span class="ct-tip mono">Telegram</span><span class="ct-lbl">Telegram</span><span class="ct-dot"></span></a>
+          <a class="ct-app" style="--i:3" href="mailto:hello@itsolga.com"><span class="ct-face ct-f-mail"><svg class="ct-ico"><use href="#ct-i-mail"/></svg></span><span class="ct-tip mono">hello@itsolga.com</span><span class="ct-lbl" data-i18n="contact.email">Почта</span><span class="ct-dot"></span></a>
+          <a class="ct-app" style="--i:4" href="#cv" data-cv><span class="ct-face ct-f-cv"><b>CV</b></span><span class="ct-tip mono" data-i18n="contact.cv">CV · PDF</span><span class="ct-lbl">CV</span><span class="ct-dot"></span></a>
+          <span class="ct-sep" aria-hidden="true"></span>
+          <a class="ct-app" style="--i:5" href="#brief" data-openchat><span class="ct-face ct-f-chat"><svg class="ct-ico"><use href="#ct-i-chat"/></svg></span><span class="ct-tip mono" data-i18n="contact.brief">Бриф за 10 секунд</span><span class="ct-lbl" data-i18n="contact.briefShort">Бриф</span><span class="ct-dot"></span></a>
+          <div class="ct-win" id="ctWin" role="dialog" aria-labelledby="ctWinName" data-lenis-prevent>
+            <div class="ct-win__head"><span class="ct-ava">OA</span><span><b id="ctWinName" data-i18n="contact.name">Ольга Акимова</b><small id="ctState" data-i18n="contact.online">в сети</small></span><button class="ct-x" id="ctClose" type="button" aria-label="Close"><i></i><i></i></button></div>
+            <div class="ct-log" id="ctLog" aria-live="polite"></div>
+            <div class="ct-reply"><div class="ct-kb" id="ctKb"></div><div class="ct-comp"><div class="ct-field" id="ctField"></div><a class="ct-sendbtn" id="ctSend" target="_blank" rel="noopener" aria-label="Send in Telegram" aria-disabled="true"><svg viewBox="0 0 24 24"><path d="M21 4 3 11l6 2.2M21 4l-3 16-7.2-5.3M21 4 9 13.2v5.3l2.8-3.8"/></svg></a></div><div class="ct-hint" id="ctHint"></div></div>
+          </div>
+        </div>
+      </div>
+      <footer class="ct-foot mono">
+        <div class="ct-foot__row"><span data-i18n="contact.copy">© 2026 Olga Akimova</span><a href="#top" data-i18n="contact.top">Наверх ↑</a></div>
+        <div class="ct-foot__row ct-foot__row--sub"><span data-i18n="contact.role">Designed &amp; built by me and AI</span></div>
+      </footer>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="ct-i-in" viewBox="0 0 24 24"><path d="M6 9.5V18M6 5.6v.2M10.5 18V9.5M10.5 13.2c0-2.3 1.4-3.7 3.4-3.7S17 10.9 17 13.2V18"/></symbol>
+        <symbol id="ct-i-tg" viewBox="0 0 24 24"><path d="M21 4 3 11l6 2.2M21 4l-3 16-7.2-5.3M21 4 9 13.2v5.3l2.8-3.8"/></symbol>
+        <symbol id="ct-i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="m4 7 8 6 8-6"/></symbol>
+        <symbol id="ct-i-chat" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12Z"/></symbol>
+      </svg>
+    </section>
+  </main>
+
+  <!-- case view: opens over the page when a case is chosen -->
+  <div class="cview" id="cview" data-lenis-prevent role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="cviewName">
+    <div class="cview__panel">
+      <button class="cview__close" id="cviewClose" type="button" aria-label="Close"><i></i><i></i></button>
+      <div class="cview__media" id="cviewMedia"></div>
+      <div class="cview__text">
+        <p class="cview__meta mono" id="cviewMeta"></p>
+        <h3 class="cview__name" id="cviewName"></h3>
+        <p class="cview__line" id="cviewLine"></p>
+        <ul class="cview__stats" id="cviewStats"></ul>
+        <div class="cview__body" id="cviewBody"></div>
+        <p class="cview__did" id="cviewDid"></p>
+        <div class="cview__nav" id="cviewNav">
+          <button class="cview__btn mono" id="cviewPrev" type="button"><span aria-hidden="true">←</span> <span data-i18n="cases.prev">Назад</span></button>
+          <span class="cview__count mono" id="cviewCount">01 / 18</span>
+          <button class="cview__btn mono" id="cviewNext" type="button"><span data-i18n="cases.next">Дальше</span> <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CV: the PDF's pages on paper inside a glass window, with a download button -->
+  <div class="cvv" id="cvView" data-lenis-prevent role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="cvvTitle">
+    <div class="cvv__win glass">
+      <header class="cvv__bar">
+        <div class="cvv__h">
+          <b class="cvv__title" id="cvvTitle" data-i18n="cv.title">CV · Ольга Акимова</b>
+          <span class="cvv__meta mono" data-i18n="cv.meta">PDF · 2 страницы · <span class="nw">обновлено в ноябре 2026</span></span>
+        </div>
+        <div class="cvv__lang" role="group" aria-label="CV language">
+          <button class="cvv__lb mono" type="button" data-cvlang="en" aria-pressed="true">EN</button><button class="cvv__lb mono" type="button" data-cvlang="ua" aria-pressed="false">UA</button><button class="cvv__lb mono" type="button" data-cvlang="ru" aria-pressed="false">RU</button>
+        </div>
+        <a class="cvv__dl mono" id="cvvDl" href="../assets/cv/Olha_Akimova_CV.pdf?v=20261128" download="Olha_Akimova_CV.pdf"><span data-i18n="cv.download">Скачать PDF</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+        <button class="cvv__x" id="cvvClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+      </header>
+      <div class="cvv__paper" id="cvvPaper" tabindex="-1">
+        <div class="cvv__sheet">
+          <img class="cvv__page" data-src-en="../assets/cv/cv-1.webp?v=20261128" data-src-ua="../assets/cv/cv-ua-1.webp?v=20261128" data-src-ru="../assets/cv/cv-ru-1.webp?v=20261128" width="1588" height="2246" alt="CV, page 1 of 2: contacts, education, courses, languages, profile and current role" decoding="async">
+          <a class="cvv__hot" style="left:73.2%;top:4.82%;width:19.7%;height:1.98%" href="https://t.me/itsolz" target="_blank" rel="noopener" aria-label="Telegram @itsolz"></a>
+          <a class="cvv__hot" style="left:73.2%;top:8.20%;width:19.7%;height:1.98%" href="tel:+380633491548" aria-label="Phone"></a>
+          <a class="cvv__hot" style="left:73.2%;top:9.89%;width:19.7%;height:1.98%" href="https://www.linkedin.com/in/olha-akimova" target="_blank" rel="noopener" aria-label="LinkedIn"></a>
+          <a class="cvv__hot" style="left:73.2%;top:11.57%;width:19.7%;height:1.98%" href="https://itsolga.com/" data-portfolio aria-label="Portfolio website"></a>
+        </div>
+        <div class="cvv__sheet">
+          <img class="cvv__page" data-src-en="../assets/cv/cv-2.webp?v=20261128" data-src-ua="../assets/cv/cv-ua-2.webp?v=20261128" data-src-ru="../assets/cv/cv-ru-2.webp?v=20261128" width="1588" height="2248" alt="CV, page 2 of 2: areas of expertise, tech stack, earlier roles" decoding="async">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ct-toast mono" id="ctToast" role="status"></div>
+</body>
+</html>

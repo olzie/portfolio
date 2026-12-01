@@ -1,5 +1,5 @@
 /* Site root, worked out from this script's own address, so assets load from the same place on
-   itsolga.com/ and itsolga.com/ua/ (and in a copy of the site served from a sub-folder). */
+   itsolga.com/, /ua/ and /ru/ (and in a copy of the site served from a sub-folder). */
 window.ROOT = (() => { try { return new URL("..", document.currentScript.src).href; } catch (e) { return "/"; } })();
 window.siteUrl = p => (/^(https?:|data:|blob:|\/)/.test(p) ? p : window.ROOT + p);
 
@@ -142,12 +142,80 @@ window.I18N = {
     "contact.role": "Designed &amp; built by me and AI",
     "skills.title": "Навички",
     "skills.note": "Що я роблю, від стратегії до звітів",
+  },
+  ru: {
+    "nav.talk": "Поговорим",
+    "nav.menu": "Меню",
+    "menu.home": "Главная",
+    "menu.numbers": "Цифры",
+    "menu.cases": "Кейсы",
+    "menu.skills": "Навыки",
+    "menu.contact": "Контакты",
+    "hero.first": "ОЛЬГА",
+    "hero.last": "АКИМОВА",
+    "hero.role": "SENIOR <em>SMM</em> SPECIALIST",
+    "hero.cta": "Поработаем?",
+    "hero.l2": "СТРАТЕГИЯ",
+    "hero.l3": "КОНТЕНТ",
+    "hero.l4": "РОСТ",
+    "hero.sr": "Ольга Акимова — Senior SMM Specialist",
+    "hero.t1": "РОЛЬ",
+    "hero.n1": "<span class=\"hud__dup\">SENIOR SMM SPECIALIST. <br></span>6+ ЛЕТ В СОЦСЕТЯХ. <br>В ПРОШЛОМ TEAM LEAD.",
+    "hero.t2": "iGAMING",
+    "hero.n2": "2+ ГОДА В iGAMING. <br>LATAM, АФРИКА, ТУРЦИЯ. <br>ЗАПУСКИ С НУЛЯ.",
+    "hero.t3": "AI",
+    "hero.n3": "AI-КОНТЕНТ И АВТОМАТИЗАЦИЯ. <br>ВИРТУАЛЬНЫЕ КРЕАТОРЫ. <br>×2 КОНТЕНТА БЕЗ НОВЫХ ЛЮДЕЙ.",
+    "hero.scroll": "ЛИСТАЙ ДАЛЬШЕ",
+    "nums.tag": "02 · Цифры",
+    "nums.title": "Коротко <br>о результатах",
+    "nums.note": "iGaming-бренды под NDA, <br>поэтому без названий.",
+    "nums.big": "Органических просмотров одного видео",
+    "nums.c1": "Органического охвата в месяц <br>на одном проекте",
+    "nums.c2": "Просмотров за первый месяц <br>новой страницы",
+    "nums.c3": "Рост охвата страницы <br>чуть больше чем за год",
+    "nums.c4": "Рост посещений страницы <br>за то же время",
+    "nums.c5": "Рост числа <br>подписчиков в Instagram",
+    "nums.c6": "Языков, на которых я вела <br>контент одновременно",
+    "cases.title": "Вне <br>iGaming",
+    "cases.note": "2020–2024",
+    "cases.brands": "брендов",
+    "cases.tenders": "тендеров",
+    "cases.also": "Тендеры и <br>небольшие проекты",
+    "cases.did": "Что делала",
+    "cases.top": "Топ-3 по цифрам",
+    "cases.example": "пример",
+    "cases.more": "Показать все",
+    "cases.less": "Свернуть",
+    "cases.rest": "Остальные, от новых к старым",
+    "cases.prev": "Назад",
+    "cases.next": "Дальше",
+    "cases.open": "Открыть кейс",
+    "contact.title": "Познакомимся?",
+    "contact.lead": "Ищете SMM-специалиста? Забронируйте звонок или возьмите CV. Есть проект? Откройте чат.",
+    "contact.status": "Открыта к ролям Senior SMM",
+    "contact.min": "МИН",
+    "contact.call": "Забронировать звонок",
+    "contact.callShort": "Звонок",
+    "contact.email": "Почта",
+    "contact.cv": "CV · PDF",
+    "cv.title": "CV · Ольга Акимова",
+    "cv.meta": "PDF · 2 страницы · <span class=\"nw\">обновлено в ноябре 2026</span>",
+    "cv.download": "Скачать PDF",
+    "contact.brief": "Бриф за 10 секунд",
+    "contact.briefShort": "Бриф",
+    "contact.name": "Ольга Акимова",
+    "contact.online": "в сети",
+    "contact.copy": "© 2026 Olga Akimova",
+    "contact.top": "Наверх ↑",
+    "contact.role": "Designed &amp; built by me and AI",
+    "skills.title": "Навыки",
+    "skills.note": "Что я делаю, от стратегии до отчётов",
   }
 };
 
 window.setLang = function (lang) {
   const dict = window.I18N[lang] || window.I18N.en;
-  document.documentElement.lang = lang === "uk" ? "uk" : "en";
+  document.documentElement.lang = lang === "uk" || lang === "ru" ? lang : "en";
   document.querySelectorAll("[data-i18n]").forEach(el => {
     const v = dict[el.dataset.i18n];
     if (typeof v === "string") el.innerHTML = v;
@@ -166,10 +234,10 @@ window.setLang = function (lang) {
 };
 
 (function initLang() {
-  // the page says its language (itsolga.com/ua/ is the Ukrainian page); otherwise ?lang=, the last choice, the browser
+  // the page says its language (itsolga.com/ua/ and /ru/); otherwise ?lang=, the last choice, the browser
   let lang = document.documentElement.dataset.page || new URLSearchParams(location.search).get("lang");
   if (!lang) { try { lang = localStorage.getItem("akimova-lang"); } catch (e) {} }
-  if (!lang) lang = (navigator.language || "").toLowerCase().startsWith("uk") ? "uk" : "en";
+  if (!lang) { const b = (navigator.language || "").toLowerCase().slice(0, 2); lang = b === "uk" || b === "ru" ? b : "en"; }
   if (!window.I18N[lang]) lang = "en";
   window.setLang(lang);
 })();

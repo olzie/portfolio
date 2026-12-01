@@ -77,7 +77,7 @@
     if (!a) return;
     const href = a.getAttribute("href") || "";
     if (a.matches(".cta")) push("click", "cta_mail");
-    else if (a.matches("#cvvDl")) push("click", "cv_download_" + (/_UA\.pdf/.test(href) ? "ua" : "en"));
+    else if (a.matches("#cvvDl")) push("click", "cv_download_" + ((/_(UA|RU)\.pdf/.exec(href) || [, "en"])[1].toLowerCase()));
     else if (a.matches("[data-cv]")) push("click", "cv_open");
     else if (a.matches("[data-cvlang]")) push("click", "cv_lang_" + a.dataset.cvlang);
     else if (a.matches("[data-openchat]")) push("click", "chat_open");

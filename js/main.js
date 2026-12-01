@@ -69,7 +69,7 @@
 
   /* ---------- language switch: CSS moves the droplet, a class adds the stretch ---------- */
   const lang = $(".lang"), pill = $(".lang__pill");
-  const placePill = l => pill.style.setProperty("--x", (l === "uk" ? $(".lang__btn[data-lang=uk]").offsetLeft - 4 : 0) + "px");
+  const placePill = l => { const b = $(`.lang__btn[data-lang=${l}]`); pill.style.setProperty("--x", (b ? b.offsetLeft - 4 : 0) + "px"); };
   placePill(window.currentLang);
   $$(".lang__btn").forEach(b => b.addEventListener("click", () => {
     const l = b.dataset.lang;

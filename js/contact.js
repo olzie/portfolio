@@ -172,19 +172,20 @@
     let cvBack = null;
     /* the pages are fetched and decoded in idle time once the visitor is near this block, so the first open doesn't
        decode two big images in the middle of its animation (that was the stutter on the first launch) */
-    /* EN / UA: the window opens in the site's language; the switch inside swaps the pages and the PDF. The other
+    /* EN / UA / RU: the window opens in the site's language; the switch inside swaps the pages and the PDF. The other
        language's pages are decoded first and only then swapped in, so the paper never goes blank */
     const dl = document.getElementById("cvvDl"), pages = [...cvv.querySelectorAll(".cvv__page")], lbs = [...cvv.querySelectorAll("[data-cvlang]")];
-    const PDF = { en: "Olha_Akimova_CV.pdf", ua: "Olha_Akimova_CV_UA.pdf" };
+    const PDF = { en: "Olha_Akimova_CV.pdf", ua: "Olha_Akimova_CV_UA.pdf", ru: "Olha_Akimova_CV_RU.pdf" };
+    const SRC = { en: "srcEn", ua: "srcUa", ru: "srcRu" };
     const CV_V = "20261128";   // bump with every CV rebuild, matches the ?v on the page images in index.html, so nobody gets a cached old CV
     let cvLang = null, cvPicked = false;
-    const siteCv = () => (window.currentLang === "uk" ? "ua" : "en");
+    const siteCv = () => ({ uk: "ua", ru: "ru" }[window.currentLang] || "en");
     const setCv = lang => {
       cvLang = lang;
       lbs.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cvlang === lang)));
       dl.href = siteUrl("assets/cv/") + PDF[lang] + "?v=" + CV_V; dl.download = PDF[lang];
       pages.forEach(im => {
-        const url = im.dataset[lang === "ua" ? "srcUa" : "srcEn"];
+        const url = im.dataset[SRC[lang]];
         if (im.getAttribute("src") === url) return;
         if (!im.getAttribute("src")) { im.src = url; if (im.decode) im.decode().catch(() => {}); return; }
         warm(url).then(() => { if (cvLang === lang) im.src = url; });
@@ -197,16 +198,18 @@
       if (!warmed.has(url)) { const im = new Image(); im.src = url; warmed.set(url, { im, done: (im.decode ? im.decode() : Promise.resolve()).catch(() => {}) }); }
       return warmed.get(url).done;
     };
-    const cvLoad = () => {
+    /* near the block: only the language the window will open in. The other two (about 1 MB) only once the window is
+       opened, while the visitor reads the first one, so nobody who never opens the CV downloads them */
+    const cvLoad = all => {
       if (!cvLang) setCv(siteCv());
-      const other = cvLang === "ua" ? "srcEn" : "srcUa";
-      Promise.all(pages.map(im => (im.decode ? im.decode() : Promise.resolve()).catch(() => {}))).then(() => idle(() => pages.forEach(im => warm(im.dataset[other]))));   // the shown language first, then the other
+      const others = all ? Object.keys(SRC).filter(l => l !== cvLang).map(l => SRC[l]) : [];
+      Promise.all(pages.map(im => (im.decode ? im.decode() : Promise.resolve()).catch(() => {}))).then(() => idle(() => others.forEach(k => pages.forEach(im => warm(im.dataset[k])))));
     };
     lbs.forEach(b => b.addEventListener("click", () => { cvPicked = true; setCv(b.dataset.cvlang); }));
-    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); idle(cvLoad); } }, { rootMargin: "800px" }).observe(sec);
+    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); idle(() => cvLoad(false)); } }, { rootMargin: "800px" }).observe(sec);
     const cvOpen = from => {
       if (!cvPicked) setCv(siteCv());                                // the site's language, unless the visitor chose one in the window
-      cvLoad();
+      cvLoad(true);
       cvBack = from || document.activeElement;
       paper.scrollTop = 0;
       cvv.classList.add("is-open"); cvv.setAttribute("aria-hidden", "false");
@@ -255,6 +258,19 @@
       msg: s => {
         const st = s.start === "Поки придивляюся" ? "Поки що просто придивляюся." : `Хочемо почати: ${s.start.toLowerCase()}.`;
         return `Привіт, Ольго! Мене цікавить: ${list(s.need.map((x, i) => i ? x.toLowerCase() : x), " і ")}. Ринок: ${s.market === "iGaming" ? "iGaming" : "інша індустрія"}. ${st} Можемо поговорити?`;
+      }
+    },
+    ru: {
+      need: ["SMM-стратегия", "Запуск канала", "Контент и AI", "Комьюнити", "Инфлюенсеры", "Консультация"],
+      market: ["iGaming", "Другая индустрия"], start: ["Как можно скорее", "В этом месяце", "Пока присматриваюсь"],
+      q1: "Привет! 👋 Расскажите о проекте — с чем нужна помощь? Выберите всё, что подходит.",
+      q2: "Отлично. Какой рынок?", q3: "И когда хотите начать?",
+      q4: "Готово! Сообщение уже внизу — отправьте его, и я отвечу в Telegram.",
+      done: "Готово", again: "Сначала", online: "в сети", typing: "печатает…", today: "Сегодня",
+      pick: "Выберите ответ выше", pickMany: "Выберите один или несколько ответов", ready: "Готово к отправке", cvSoon: "Ссылка на CV скоро будет", and: " и ",
+      msg: s => {
+        const st = s.start === "Пока присматриваюсь" ? "Пока просто присматриваюсь." : `Хотим начать: ${s.start.toLowerCase()}.`;
+        return `Привет, Ольга! Меня интересует: ${list(s.need.map((x, i) => i ? x.toLowerCase() : x), " и ")}. Рынок: ${s.market === "iGaming" ? "iGaming" : "другая индустрия"}. ${st} Можем поговорить?`;
       }
     }
   };

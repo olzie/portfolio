@@ -5,7 +5,8 @@
 (function (g) {
   const T = {
     en: { did: "What I did", tenders: "Tenders and smaller projects", skills: "Skills" },
-    uk: { did: "Що робила", tenders: "Тендери й менші проєкти", skills: "Навички" }
+    uk: { did: "Що робила", tenders: "Тендери й менші проєкти", skills: "Навички" },
+    ru: { did: "Что делала", tenders: "Тендеры и небольшие проекты", skills: "Навыки" }
   };
   const plain = s => String(s == null ? "" : s).replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
   const esc = s => plain(s).replace(/&(?![a-z]+;|#\d+;)/gi, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");

@@ -40,7 +40,7 @@
   const SMALL = (window.CASES_SMALL_ORDER || []).map(id => ALL.findIndex(c => c.id === id)).filter(i => i >= 0);
   const hover = matchMedia("(hover: hover) and (pointer: fine)").matches;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const lang = () => (window.currentLang === "uk" ? "uk" : "en");
+  const lang = () => (window.currentLang === "uk" || window.currentLang === "ru" ? window.currentLang : "en");
   const t = k => window.I18N?.[lang()]?.[k] || "";
   const pad = n => String(n).padStart(2, "0");
 
@@ -82,7 +82,7 @@
     let lastYear = "";
     let restN = 0;
     const row = (ci, n, top) => {
-      const c = ALL[ci], d = c[L];
+      const c = ALL[ci], d = c[L] || c.en;
       const yr = yearOf(d), firstOfYear = yr !== lastYear;
       if (!top) lastYear = yr;
       const r = top ? 0 : restN++;
@@ -383,12 +383,12 @@
       view.style.setProperty("--c", T.color);
       vMedia.classList.remove("has-shots");
       vMedia.innerHTML = `<div class="cview__wall">${T.items.map(x => `<div class="cview__tile">${logo(x)}</div>`).join("")}</div>`;
-      vMeta.textContent = T[L].meta; vName.textContent = T[L].name; vLine.textContent = T[L].line;
+      const TL = T[L] || T.en; vMeta.textContent = TL.meta; vName.textContent = TL.name; vLine.textContent = TL.line;
       vStats.innerHTML = ""; vStats.hidden = true; vDid.innerHTML = "";
-      vBody.innerHTML = `<ul class="tlist">${T.items.map(x => `<li><b>${x.name}</b><span>${x[L]}</span></li>`).join("")}</ul>`;
+      vBody.innerHTML = `<ul class="tlist">${T.items.map(x => `<li><b>${x.name}</b><span>${x[L] || x.en}</span></li>`).join("")}</ul>`;
       vNav.hidden = true;
     } else {
-      const c = ALL[s.i], d = c[L], pos = s.group.indexOf(s.i);
+      const c = ALL[s.i], d = c[L] || c.en, pos = s.group.indexOf(s.i);
       view.style.setProperty("--c", c.color);
       const shots = (window.CASES_SHOTS || {})[c.id] || [];
       vMedia.classList.toggle("has-shots", shots.length > 0);
