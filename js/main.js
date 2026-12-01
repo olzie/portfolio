@@ -69,7 +69,13 @@
 
   /* ---------- language switch: CSS moves the droplet, a class adds the stretch ---------- */
   const lang = $(".lang"), pill = $(".lang__pill");
-  const placePill = l => { const b = $(`.lang__btn[data-lang=${l}]`); pill.style.setProperty("--x", (b ? b.offsetLeft - 4 : 0) + "px"); };
+  /* the droplet goes exactly under the chosen button, measured on screen: button's left edge minus the switch's inner
+     edge minus the droplet's own 4px. offsetLeft is counted differently in Safari, which left it a few pixels off its label */
+  const placePill = l => {
+    const b = $(`.lang__btn[data-lang=${l}]`);
+    const x = b ? b.getBoundingClientRect().left - lang.getBoundingClientRect().left - lang.clientLeft - 4 : 0;
+    pill.style.setProperty("--x", Math.round(x) + "px");
+  };
   placePill(window.currentLang);
   $$(".lang__btn").forEach(b => b.addEventListener("click", () => {
     const l = b.dataset.lang;
